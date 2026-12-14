@@ -47,8 +47,9 @@ assert.ok(detectorOleo, 'O sistema deve identificar itens de óleo pelo nome do 
 const detectorSandbox = {};
 vm.runInNewContext(`${detectorOleo[0]}\nglobalThis.nomeProdutoEhOleo = nomeProdutoEhOleo;`, detectorSandbox);
 assert.equal(detectorSandbox.nomeProdutoEhOleo('Óleo Motor 5W30'), true);
-assert.equal(detectorSandbox.nomeProdutoEhOleo('Óleo Hidráulico ISO 68'), true);
-assert.equal(detectorSandbox.nomeProdutoEhOleo('Filtro de Óleo'), true);
+assert.equal(detectorSandbox.nomeProdutoEhOleo('Óleo Hidráulico ISO 68'), false);
+assert.equal(detectorSandbox.nomeProdutoEhOleo('Filtro de Óleo'), false);
+assert.equal(detectorSandbox.nomeProdutoEhOleo('Filtro de Óleo 5W30'), true);
 assert.equal(detectorSandbox.nomeProdutoEhOleo('Filtro de ar'), false);
 assert.match(html, /await salvar\(\);/, 'A interface só deve confirmar a manutenção depois de aguardar o salvamento.');
 assert.match(html, /podeEditar\('estoque'\)/, 'A baixa de estoque precisa exigir permissão de edição do estoque.');

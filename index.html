@@ -784,7 +784,9 @@ function renderInfoProdutoEstoqueServico(servico, filtro = '') {
 }
 
 function nomeProdutoEhOleo(nome) {
-    return String(nome || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes('oleo');
+    // Somente o óleo de motor 5W30 é retirado em litros; filtros e demais
+    // produtos do estoque devem seguir a baixa unitária normal.
+    return String(nome || '').trim().toLowerCase().replace(/\s+/g, '').includes('5w30');
 }
 
 function getRegrasVeiculo(v) {
