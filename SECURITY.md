@@ -32,3 +32,13 @@ A estrutura legada salva todos os módulos dentro de `appData`. Por isso, as reg
 
 O acesso de Operador com gravação por módulo será reativado após a migração para nós separados (`veiculos`, `servicos`, `estoque`, `usuarios`), com regras individuais por módulo. Não mantenha regras globais com `.write: "auth != null"` em produção.
 
+## Correções de hardening aplicadas em dezembro de 2026
+
+- O HTML de produção não deve expor comentários estruturais desnecessários.
+- Valores retornados pela auditoria são escapados antes de serem inseridos na tabela administrativa.
+- A visualização de imagens valida o esquema da URL e usa a API DOM, sem `document.write` com dados externos.
+- Não foi adotada a regra genérica `.read/.write: "auth != null"` do relatório, porque ela seria menos restritiva que as regras existentes.
+
+## Próxima etapa obrigatória
+
+O arquivo `index.html` ainda usa várias renderizações com `innerHTML`. Cada campo proveniente do Realtime Database deve passar por `escapeHtml` ou ser inserido via `textContent` antes de uma publicação final. A migração deve ser validada com payloads de teste em homologação, sem usar dados reais de produção.

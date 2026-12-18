@@ -286,7 +286,7 @@
     </div>
 </div>
 
-<!-- MODAL EDITAR SERVIÇO -->
+
 <div class="modal-overlay" id="modal-edit-servico">
     <div class="modal-box">
         <button class="modal-close" onclick="fecharModalEditar()">✕</button>
@@ -311,7 +311,7 @@
     </div>
 </div>
 
-<!-- MODAL EDITAR ESTOQUE -->
+
 <div class="modal-overlay" id="modal-edit-estoque">
     <div class="modal-box">
         <button class="modal-close" onclick="fecharModalEditarEstoque()">✕</button>
@@ -332,7 +332,7 @@
     </div>
 </div>
 
-<!-- MODAL EDITAR ALARMES DO VEÍCULO -->
+
 <div class="modal-overlay" id="modal-alarmes-veiculo">
     <div class="modal-box-wide">
         <button class="modal-close" onclick="fecharModalAlarmes()" style="float:right">✕</button>
@@ -353,7 +353,7 @@
     </div>
 </div>
 
-<!-- TOP BAR -->
+
 <div class="top-bar">
     <button id="sidebar_toggle_btn" class="top-btn sidebar-toggle" style="background:#f59e0b" onclick="toggleSidebar()" title="Mostrar/ocultar menu"><i class="fas fa-bars"></i></button>
     <button class="top-btn" style="background:#6366f1" onclick="importarBackup()" title="Importar backup JSON"><i class="fas fa-upload"></i> Importar</button>
@@ -363,7 +363,7 @@
     <button class="top-btn btn-danger" onclick="logoutApp()" title="Sair"><i class="fas fa-sign-out-alt"></i> Sair</button>
 </div>
 
-<!-- SIDEBAR -->
+
 <div class="sidebar">
     <div class="sidebar-logo"><img src="assets/frotachnet-icon.png" alt="CHNET Telecom"> <span style="font-size:12px; line-height:1.15; font-weight:bold; vertical-align:middle; white-space:normal">CHNET Gestão de Frotas</span></div>
     <button class="sidebar-toggle-button" onclick="toggleSidebar()" title="Minimizar/Expandir sidebar"><i class="fas fa-chevron-left"></i></button>
@@ -374,10 +374,10 @@
     <div class="nav-item" onclick="tab('relatorios')"><i class="fas fa-chart-bar"></i> <span>Relatórios</span></div>
 </div>
 
-<!-- MAIN CONTENT -->
+
 <div class="main">
 
-    <!-- DASHBOARD -->
+
     <div id="tab-dash">
         <h2>⚠️ Alertas de Manutenção</h2>
         <div class="grid" id="dash-alerts"></div>
@@ -394,7 +394,7 @@
         </div>
     </div>
 
-    <!-- FROTA -->
+
     <div id="tab-frota" class="hidden">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px">
             <h2 style="margin:0;display:flex;align-items:center;gap:8px"><img src="assets/frotachnet-icon.png" alt="" aria-hidden="true" style="width:34px;height:34px;object-fit:contain;border-radius:7px"> Veículos</h2>
@@ -404,7 +404,7 @@
         <div class="grid" id="grid-veiculos"></div>
     </div>
 
-    <!-- SERVIÇOS/CONFIG -->
+
     <div id="tab-servicos" class="hidden">
         <h2>🔧 Serviços e manutenção</h2>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px">
@@ -429,7 +429,7 @@
         </div>
     </div>
 
-    <!-- ESTOQUE -->
+
     <div id="tab-estoque" class="hidden">
         <h2>📦 Estoque</h2>
         <div class="card" style="border-left:3px solid var(--success)">
@@ -471,7 +471,7 @@
         </div>
     </div>
 
-    <!-- RELATÓRIOS -->
+
     <div id="tab-relatorios" class="hidden">
         <h2>📄 Relatórios</h2>
         <div class="filter-bar">
@@ -488,7 +488,7 @@
             <button id="rbtn-estoque" onclick="showRelatorio('estoque')" class="btn-small relatorio-btn">Estoque</button>
             <button id="rbtn-compras" onclick="showRelatorio('compras')" class="btn-small relatorio-btn">🧾 Compras</button>
             <div style="flex:1"></div>
-            <!-- These will be toggled -->
+
             <div id="relatorio-default-filters" style="display: inline-flex; gap: 10px; align-items: center;">
                 <label>Ano:</label>
                 <select id="filter_year" onchange="reRenderRelatorio()" style="width:auto; margin-bottom:0; padding:5px 10px">
@@ -510,7 +510,7 @@
                 <button onclick="limparPeriodoRelatorio()" class="btn-small" style="width:auto;background:#334155">Limpar</button>
                 <button onclick="imprimirRelatorio()" class="btn-small" style="width:auto;background:#475569"><i class="fas fa-print"></i> Imprimir</button>
             </div>
-            <!-- New filters for KM History report -->
+
             <div id="relatorio-km-history-filters" class="hidden" style="display: inline-flex; gap: 10px; align-items: center;">
                 <label>Período:</label>
                 <button onclick="setKmHistoryPeriod(3)" class="btn-small km-period-btn">3 Meses</button>
@@ -522,7 +522,7 @@
         <div id="relatorio-content"></div>
     </div>
 
-    <!-- USUÁRIOS E PERMISSÕES -->
+
     <div id="tab-usuarios" class="hidden">
         <h2>👥 Usuários e permissões</h2>
         <div class="card">
@@ -552,7 +552,7 @@
             <div id="lista_logs_auditoria"><div class="access-denied">Clique em “Atualizar logs” para consultar.</div></div>
         </div>
     </div>
-    <!-- DETALHES VEÍCULO -->
+
     <div id="tab-detalhes" class="hidden">
         <button onclick="tab('frota')" class="btn-small" style="background:#2d2d3a; margin-bottom:15px">
             <i class="fas fa-arrow-left"></i> Voltar para Frota
@@ -605,7 +605,7 @@
                     <input type="file" id="servico_foto" accept="image/*">
                     <button onclick="addServico()" style="margin-top:5px">Salvar Serviço</button>
                 </div>
-                <!-- CARD ATUALIZADO: Assistente de Rodízio de Pneus com Direção -->
+
                 <div class="card" style="border-left: 3px solid var(--fuel);">
                     <h3>🔄 Rodízio de Pneus Inteligente</h3>
                     <p style="font-size:11px;color:var(--text-secondary);margin-bottom:10px">Selecione o movimento dos pneus meia-vida que irão permanecer no veículo:</p>
@@ -661,7 +661,7 @@
         </div>
     </div>
 
-</div><!-- /main -->
+</div>
 
 <script>
 // ============================================================
@@ -965,7 +965,7 @@ async function carregarLogsAuditoria() {
         const resultado = await functions.httpsCallable('listarAuditoria')({ limite: 300 });
         const logs = Array.isArray(resultado.data?.logs) ? resultado.data.logs : [];
         if (!logs.length) { el.innerHTML = '<div class="access-denied">Nenhum log registrado.</div>'; return; }
-        el.innerHTML = `<div style="overflow:auto"><table><thead><tr><th>Data/hora</th><th>Usuário</th><th>Ação</th><th>Módulos / detalhes</th></tr></thead><tbody>${logs.map(log => `<tr><td>${new Date(log.at).toLocaleString('pt-BR')}</td><td>${log.email || log.uid || '-'}</td><td>${log.acao || '-'}</td><td>${(log.alteracoes || []).join(', ') || '-'}</td></tr>`).join('')}</tbody></table></div>`;
+        el.innerHTML = `<div style="overflow:auto"><table><thead><tr><th>Data/hora</th><th>Usuário</th><th>Ação</th><th>Módulos / detalhes</th></tr></thead><tbody>${logs.map(log => `<tr><td>${escapeHtml(new Date(log.at).toLocaleString('pt-BR'))}</td><td>${escapeHtml(log.email || log.uid || '-')}</td><td>${escapeHtml(log.acao || '-')}</td><td>${escapeHtml((log.alteracoes || []).join(', ') || '-')}</td></tr>`).join('')}</tbody></table></div>`;
     } catch (err) {
         console.error('Erro ao carregar auditoria:', err);
         el.innerHTML = `<div class="access-denied">Não foi possível carregar os logs: ${err.code || err.message || 'erro desconhecido'}</div>`;
@@ -1356,8 +1356,18 @@ function highlightText(text, searchTerm) {
     return highlightedText;
 }
 function showImage(src) {
-    let w = window.open('', '_blank');
-    w.document.write(`<html><body style="margin:0;background:#000;display:flex;align-items:center;justify-content:min-height:100vh"><img src="${src}" style="max-width:100%;max-height:100vh"></body></html>`);
+    const valor = String(src || '');
+    if (!/^(?:https?:\/\/|data:image\/|blob:)/i.test(valor)) return;
+    const w = window.open('', '_blank', 'noopener,noreferrer');
+    if (!w) return;
+    w.document.title = 'Visualização de imagem';
+    const body = w.document.body;
+    body.style.cssText = 'margin:0;background:#000;display:flex;align-items:center;justify-content:center;min-height:100vh';
+    const image = w.document.createElement('img');
+    image.src = valor;
+    image.alt = 'Imagem do registro';
+    image.style.cssText = 'max-width:100%;max-height:100vh';
+    body.appendChild(image);
 }
 
 // ============================================================
@@ -3577,7 +3587,7 @@ function renderRelatorioAbastecimento(filtrarAbast, filterYear, filterMonth, fil
     const mesesGlobaisOrdenados = Object.entries(todosMeses).sort((a,b)=>a[0].localeCompare(b[0]));
 
     container.innerHTML = `
-        <!-- GLOBAL STATS -->
+
         <div class="fuel-stat-grid">
             <div class="fuel-stat-card" style="border-color:rgba(34,211,238,0.2)">
                 <div class="fuel-stat-num" style="color:var(--fuel)">${gTotalAbast}</div>
@@ -3605,9 +3615,9 @@ function renderRelatorioAbastecimento(filtrarAbast, filterYear, filterMonth, fil
             </div>
         </div>
 
-        <!-- CHARTS + RANKINGS ROW -->
+
         <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:15px;margin-bottom:15px">
-            <!-- Fleet evolution chart -->
+
             <div class="card" style="padding:16px">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
                     <h3 style="margin:0;font-size:14px">📈 Evolução Mensal da Frota</h3>
@@ -3616,7 +3626,7 @@ function renderRelatorioAbastecimento(filtrarAbast, filterYear, filterMonth, fil
                 <div style="position:relative;height:200px"><canvas id="fuel-chart-global"></canvas></div>
             </div>
 
-            <!-- Rankings -->
+
             <div style="display:flex;flex-direction:column;gap:15px">
                 <div class="card" style="padding:14px;flex:1">
                     <h3 style="margin:0 0 10px;font-size:13px">🏆 Ranking Eficiência (km/l)</h3>
@@ -3625,13 +3635,13 @@ function renderRelatorioAbastecimento(filtrarAbast, filterYear, filterMonth, fil
             </div>
         </div>
 
-        <!-- Gasto ranking -->
+
         <div class="card" style="margin-bottom:15px">
             <h3 style="margin:0 0 12px;font-size:14px">💸 Ranking de Gasto por Veículo</h3>
             ${rankingGastoHtml}
         </div>
 
-        <!-- Per-vehicle accordion cards -->
+
         <div style="margin-bottom:6px;font-size:12px;color:var(--text-secondary)">
             <i class="fas fa-info-circle"></i> Clique no veículo para expandir os detalhes e gráficos
         </div>
