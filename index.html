@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0a0a0f">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; font-src 'self' data: https://cdnjs.cloudflare.com; connect-src 'self' https://*.firebaseio.com https://*.firebaseapp.com https://*.googleapis.com https://*.cloudfunctions.net">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
     <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/frotachnet-icon-180.png">
@@ -29,7 +30,7 @@
       const database = firebase.database();
       const functions = firebase.functions();
     </script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
         :root {
@@ -1410,8 +1411,8 @@ function renderDashboard() {
                 alertsDiv.innerHTML += `
                     <div class="card status-mini ${vencido ? 'vencido' : (falta <= 500 ? 'atencao' : '')}" onclick="abrirVeiculo(${v.id})">
                         <div>
-                            <strong>${v.motorista}</strong> <span style="color:var(--text-secondary)">(${v.placa})</span>
-                            <br><small>${r}: <strong>${vencido ? '⛔ VENCIDO' : '⚠️ Em breve'}</strong></small>
+                            <strong>${escapeHtml(v.motorista)}</strong> <span style="color:var(--text-secondary)">(${escapeHtml(v.placa)})</span>
+                            <br><small>${escapeHtml(r)}: <strong>${vencido ? '⛔ VENCIDO' : '⚠️ Em breve'}</strong></small>
                             <br><small>${vencido ? `Passou ${formatKM(Math.abs(falta))} km` : `Faltam ${formatKM(falta)} km`}</small>
                         </div>
                     </div>`;
@@ -1436,9 +1437,9 @@ function renderDashboard() {
                 customAlertDiv.innerHTML += `
                     <div class="card status-mini personalizado" onclick="abrirVeiculo(${v.id})">
                         <div>
-                            <strong>${v.motorista}</strong> <span style="color:var(--text-secondary)">(${v.placa})</span>
+                            <strong>${escapeHtml(v.motorista)}</strong> <span style="color:var(--text-secondary)">(${escapeHtml(v.placa)})</span>
                             <span class="badge badge-custom" style="margin-left:6px">Personalizado</span>
-                            <br><small style="color:var(--custom-alert);font-weight:600">📌 ${a.texto}</small>
+                            <br><small style="color:var(--custom-alert);font-weight:600">📌 ${escapeHtml(a.texto)}</small>
                             <br><small style="color:var(--text-secondary)">${detalhe}</small>
                         </div>
                         <i class="fas fa-arrow-right" style="color:var(--custom-alert);opacity:0.7;font-size:14px"></i>
@@ -1453,7 +1454,7 @@ function renderDashboard() {
     db.estoque.forEach(e => {
         if (e.qtd <= e.min && !e.ignorarAlertaBaixoEstoque) {
             lowStockDiv.innerHTML += `<div class="card status-mini vencido" style="display: flex; justify-content: space-between; align-items: center;">
-                        <span><strong>⚠️ ${e.nome}</strong><br><small>Estoque: ${e.qtd} | Mínimo: ${e.min}</small></span>
+                        <span><strong>⚠️ ${escapeHtml(e.nome)}</strong><br><small>Estoque: ${formatNumero(e.qtd)} | Mínimo: ${formatNumero(e.min)}</small></span>
                         <button class="icon-btn" onclick="toggleAlertaEstoque(${e.id}, true)" title="Ocultar alerta de estoque baixo">
                             <i class="fas fa-eye-slash"></i>
                         </button>
@@ -1680,7 +1681,7 @@ function renderizarVeiculo() {
         <div class="card" style="margin-bottom:15px">
             <div style="display:flex;justify-content:space-between;align-items:center">
                 <div>
-                    <h3 style="margin:0">${v.motorista} — ${v.placa} <span style="font-size:12px;color:var(--text-secondary)">${v.modelo}</span></h3>
+                    <h3 style="margin:0">${escapeHtml(v.motorista)} — ${escapeHtml(v.placa)} <span style="font-size:12px;color:var(--text-secondary)">${escapeHtml(v.modelo)}</span></h3>
                     <div style="margin-top:5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
                         <span class="km-tag"><i class="fas fa-road"></i> ${formatKM(v.km)} km</span>
                         <span style="font-size:11px;color:var(--text-secondary)">📅 ${v.ultimaAtualizacao ? formatDate(v.ultimaAtualizacao) : 'Nunca'}</span>
@@ -1730,7 +1731,7 @@ function renderizarVeiculo() {
     document.getElementById('notas_lista').innerHTML = (v.notas || []).map((n, i) => `
         <div class="nota-item">
             <span class="nota-del" onclick="removerNota(${i})">×</span>
-            📝 ${n.texto}<br><small>${formatDate(n.data)}</small>
+            📝 ${escapeHtml(n.texto)}<br><small>${formatDate(n.data)}</small>
         </div>`).join('') || '<div style="text-align:center;padding:10px;color:var(--text-secondary)">Nenhuma nota</div>';
 
     document.getElementById('fotos_lista').innerHTML = (v.fotos || []).map((f, i) => `
@@ -1756,7 +1757,7 @@ function renderAlertasList() {
         <div class="alerta-item-edit" id="alerta-item-${i}">
             <div id="alerta-view-${i}" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
                 <div style="flex:1">
-                    <span style="font-weight:600;font-size:13px">📌 ${a.texto}</span>
+                    <span style="font-weight:600;font-size:13px">📌 ${escapeHtml(a.texto)}</span>
                     <div style="font-size:11px;color:var(--text-secondary);margin-top:2px">
                         ${a.km ? `<span style="margin-right:8px">📍 KM: ${formatKM(a.km)}</span>` : ''}
                         ${a.data ? `<span>📅 ${formatDate(a.data)}</span>` : ''}
@@ -1769,7 +1770,7 @@ function renderAlertasList() {
             </div>
             <div id="alerta-edit-${i}" style="display:none">
                 <div class="form-inline" style="margin-bottom:8px">
-                    <input class="fi-nome" id="ae-texto-${i}" value="${a.texto}" placeholder="Descrição">
+                    <input class="fi-nome" id="ae-texto-${i}" value="${escapeHtml(a.texto)}" placeholder="Descrição">
                     <input class="fi-km" id="ae-km-${i}" oninput="maskKM(this)" value="${a.km ? formatKM(a.km) : ''}" placeholder="KM (opcional)">
                     <input class="fi-data" type="date" id="ae-data-${i}" value="${a.data || ''}">
                 </div>
@@ -1831,7 +1832,7 @@ function renderAlarmesEditor(lista) {
                 <button class="btn-danger-small" onclick="removerAlarmeEditor(${i})"><i class="fas fa-trash"></i> Remover</button>
             </div>
             <div class="alarme-edit-grid">
-                <div><div class="alarme-edit-label">Nome do alarme</div><input id="ae-nome-${i}" value="${a.nome}" placeholder="Ex: Troca de óleo" style="margin-bottom:0"></div>
+                <div><div class="alarme-edit-label">Nome do alarme</div><input id="ae-nome-${i}" value="${escapeHtml(a.nome)}" placeholder="Ex: Troca de óleo" style="margin-bottom:0"></div>
                 <div><div class="alarme-edit-label">Intervalo (km)</div><input id="ae-intervalo-${i}" type="number" value="${a.intervalo}" placeholder="10000" style="margin-bottom:0"></div>
                 <div><div class="alarme-edit-label">KM da última troca</div><input id="ae-base-${i}" type="number" value="${a.base}" placeholder="0" style="margin-bottom:0"></div>
                 <div style="display:flex;flex-direction:column;justify-content:flex-end;gap:4px">
@@ -2014,8 +2015,8 @@ function updateTipoSelect() {
     if (forn === 'CHNET Estoque') {
         // Injeta o valor cadastrado no atributo data-valor de cada option
         tipoSelect.innerHTML = db.estoque.map(e => `
-            <option value="${e.nome}" data-valor="${e.val || 0}" ${e.qtd<=0?'disabled':''}>
-                ${e.nome} (Estoque: ${e.qtd})
+            <option value="${escapeHtml(e.nome)}" data-valor="${e.val || 0}" ${e.qtd<=0?'disabled':''}>
+                ${escapeHtml(e.nome)} (Estoque: ${formatNumero(e.qtd)})
             </option>`).join('') || '<option disabled>Sem itens no estoque</option>';
     } else {
         // Recupera as regras do veículo sem o caractere fantasma que travava o script
@@ -2468,7 +2469,7 @@ function ignorarAlerta(veiculoId, regra) {
 // ESTOQUE
 // ============================================================
 function renderEstoque() {
-    document.getElementById('select_peca').innerHTML = '<option value="">-- Selecione a peça --</option>' + db.estoque.map(e => `<option value="${e.id}">${e.nome} (Estoque: ${e.qtd})</option>`).join('');
+    document.getElementById('select_peca').innerHTML = '<option value="">-- Selecione a peça --</option>' + db.estoque.map(e => `<option value="${e.id}">${escapeHtml(e.nome)} (Estoque: ${formatNumero(e.qtd)})</option>`).join('');
     document.getElementById('tbl_estoque').querySelector('tbody').innerHTML = db.estoque.map(e => {
         let baixo = e.qtd <= e.min;
         let ignorado = e.ignorarAlertaBaixoEstoque;
@@ -2481,7 +2482,7 @@ function renderEstoque() {
             statusBadge = '<span class="badge badge-success">OK</span>';
         }
         return `<tr>
-            <td><strong>${e.nome}</strong></td>
+            <td><strong>${escapeHtml(e.nome)}</strong></td>
             <td style="color:${baixo && !ignorado ? 'var(--danger)' : 'inherit'};font-weight:${baixo && !ignorado ? 'bold' : 'normal'}">${e.qtd} ${baixo && !ignorado ? '⚠️' : ''}</td>
             <td>${e.min}</td><td>R$ ${formatMoney(e.val)}</td><td>R$ ${formatMoney(e.qtd * e.val)}</td>
             <td>${statusBadge}</td>
@@ -3336,7 +3337,7 @@ function showRelatorio(tipo) {
         let totalEst = db.estoque.reduce((s,e) => s+(parseNumero(e.qtd)*parseNumero(e.val)), 0); // Corrigido
         container.innerHTML = `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px"><h3 style="margin:0">Inventário do Estoque</h3><div class="stat-num" style="color:var(--success)">R$ ${formatMoney(totalEst)}</div></div>
             <div style="overflow-x:auto"><table><thead><tr><th>Peça</th><th>Qtd</th><th>Mínimo</th><th>Valor Unit.</th><th>Valor Total</th><th>Status</th></tr></thead>
-            <tbody>${db.estoque.map(e=>`<tr><td><strong>${e.nome}</strong></td><td>${e.qtd}</td><td>${e.min}</td><td>R$ ${formatMoney(e.val)}</td><td>R$ ${formatMoney(e.qtd*e.val)}</td><td>${e.qtd<=e.min?'<span class="badge badge-danger">⚠️ Baixo</span>':'<span class="badge badge-success">✅ OK</span>'}</td></tr>`).join('')}
+            <tbody>${db.estoque.map(e=>`<tr><td><strong>${escapeHtml(e.nome)}</strong></td><td>${formatNumero(e.qtd)}</td><td>${formatNumero(e.min)}</td><td>R$ ${formatMoney(e.val)}</td><td>R$ ${formatMoney(e.qtd*e.val)}</td><td>${e.qtd<=e.min?'<span class="badge badge-danger">⚠️ Baixo</span>':'<span class="badge badge-success">✅ OK</span>'}</td></tr>`).join('')}
             ${!db.estoque.length?'<tr><td colspan="6" style="text-align:center;padding:20px;color:var(--text-secondary)">Estoque vazio</td></tr>':''}</tbody>
         </table></div></div>`;
     }
