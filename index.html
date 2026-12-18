@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0a0a0f">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; font-src 'self' data: https://cdnjs.cloudflare.com; connect-src 'self' https://*.firebaseio.com https://*.firebaseapp.com https://*.googleapis.com https://*.cloudfunctions.net">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
     <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/frotachnet-icon-180.png">
@@ -29,7 +30,7 @@
       const database = firebase.database();
       const functions = firebase.functions();
     </script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
         :root {
@@ -286,7 +287,7 @@
     </div>
 </div>
 
-<!-- MODAL EDITAR SERVIÇO -->
+
 <div class="modal-overlay" id="modal-edit-servico">
     <div class="modal-box">
         <button class="modal-close" onclick="fecharModalEditar()">✕</button>
@@ -311,7 +312,7 @@
     </div>
 </div>
 
-<!-- MODAL EDITAR ESTOQUE -->
+
 <div class="modal-overlay" id="modal-edit-estoque">
     <div class="modal-box">
         <button class="modal-close" onclick="fecharModalEditarEstoque()">✕</button>
@@ -332,7 +333,7 @@
     </div>
 </div>
 
-<!-- MODAL EDITAR ALARMES DO VEÍCULO -->
+
 <div class="modal-overlay" id="modal-alarmes-veiculo">
     <div class="modal-box-wide">
         <button class="modal-close" onclick="fecharModalAlarmes()" style="float:right">✕</button>
@@ -353,7 +354,7 @@
     </div>
 </div>
 
-<!-- TOP BAR -->
+
 <div class="top-bar">
     <button id="sidebar_toggle_btn" class="top-btn sidebar-toggle" style="background:#f59e0b" onclick="toggleSidebar()" title="Mostrar/ocultar menu"><i class="fas fa-bars"></i></button>
     <button class="top-btn" style="background:#6366f1" onclick="importarBackup()" title="Importar backup JSON"><i class="fas fa-upload"></i> Importar</button>
@@ -363,7 +364,7 @@
     <button class="top-btn btn-danger" onclick="logoutApp()" title="Sair"><i class="fas fa-sign-out-alt"></i> Sair</button>
 </div>
 
-<!-- SIDEBAR -->
+
 <div class="sidebar">
     <div class="sidebar-logo"><img src="assets/frotachnet-icon.png" alt="CHNET Telecom"> <span style="font-size:12px; line-height:1.15; font-weight:bold; vertical-align:middle; white-space:normal">CHNET Gestão de Frotas</span></div>
     <button class="sidebar-toggle-button" onclick="toggleSidebar()" title="Minimizar/Expandir sidebar"><i class="fas fa-chevron-left"></i></button>
@@ -374,10 +375,10 @@
     <div class="nav-item" onclick="tab('relatorios')"><i class="fas fa-chart-bar"></i> <span>Relatórios</span></div>
 </div>
 
-<!-- MAIN CONTENT -->
+
 <div class="main">
 
-    <!-- DASHBOARD -->
+
     <div id="tab-dash">
         <h2>⚠️ Alertas de Manutenção</h2>
         <div class="grid" id="dash-alerts"></div>
@@ -394,7 +395,7 @@
         </div>
     </div>
 
-    <!-- FROTA -->
+
     <div id="tab-frota" class="hidden">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px">
             <h2 style="margin:0;display:flex;align-items:center;gap:8px"><img src="assets/frotachnet-icon.png" alt="" aria-hidden="true" style="width:34px;height:34px;object-fit:contain;border-radius:7px"> Veículos</h2>
@@ -404,7 +405,7 @@
         <div class="grid" id="grid-veiculos"></div>
     </div>
 
-    <!-- SERVIÇOS/CONFIG -->
+
     <div id="tab-servicos" class="hidden">
         <h2>🔧 Serviços e manutenção</h2>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px">
@@ -429,7 +430,7 @@
         </div>
     </div>
 
-    <!-- ESTOQUE -->
+
     <div id="tab-estoque" class="hidden">
         <h2>📦 Estoque</h2>
         <div class="card" style="border-left:3px solid var(--success)">
@@ -471,7 +472,7 @@
         </div>
     </div>
 
-    <!-- RELATÓRIOS -->
+
     <div id="tab-relatorios" class="hidden">
         <h2>📄 Relatórios</h2>
         <div class="filter-bar">
@@ -488,7 +489,7 @@
             <button id="rbtn-estoque" onclick="showRelatorio('estoque')" class="btn-small relatorio-btn">Estoque</button>
             <button id="rbtn-compras" onclick="showRelatorio('compras')" class="btn-small relatorio-btn">🧾 Compras</button>
             <div style="flex:1"></div>
-            <!-- These will be toggled -->
+
             <div id="relatorio-default-filters" style="display: inline-flex; gap: 10px; align-items: center;">
                 <label>Ano:</label>
                 <select id="filter_year" onchange="reRenderRelatorio()" style="width:auto; margin-bottom:0; padding:5px 10px">
@@ -510,7 +511,7 @@
                 <button onclick="limparPeriodoRelatorio()" class="btn-small" style="width:auto;background:#334155">Limpar</button>
                 <button onclick="imprimirRelatorio()" class="btn-small" style="width:auto;background:#475569"><i class="fas fa-print"></i> Imprimir</button>
             </div>
-            <!-- New filters for KM History report -->
+
             <div id="relatorio-km-history-filters" class="hidden" style="display: inline-flex; gap: 10px; align-items: center;">
                 <label>Período:</label>
                 <button onclick="setKmHistoryPeriod(3)" class="btn-small km-period-btn">3 Meses</button>
@@ -522,7 +523,7 @@
         <div id="relatorio-content"></div>
     </div>
 
-    <!-- USUÁRIOS E PERMISSÕES -->
+
     <div id="tab-usuarios" class="hidden">
         <h2>👥 Usuários e permissões</h2>
         <div class="card">
@@ -552,7 +553,7 @@
             <div id="lista_logs_auditoria"><div class="access-denied">Clique em “Atualizar logs” para consultar.</div></div>
         </div>
     </div>
-    <!-- DETALHES VEÍCULO -->
+
     <div id="tab-detalhes" class="hidden">
         <button onclick="tab('frota')" class="btn-small" style="background:#2d2d3a; margin-bottom:15px">
             <i class="fas fa-arrow-left"></i> Voltar para Frota
@@ -605,7 +606,7 @@
                     <input type="file" id="servico_foto" accept="image/*">
                     <button onclick="addServico()" style="margin-top:5px">Salvar Serviço</button>
                 </div>
-                <!-- CARD ATUALIZADO: Assistente de Rodízio de Pneus com Direção -->
+
                 <div class="card" style="border-left: 3px solid var(--fuel);">
                     <h3>🔄 Rodízio de Pneus Inteligente</h3>
                     <p style="font-size:11px;color:var(--text-secondary);margin-bottom:10px">Selecione o movimento dos pneus meia-vida que irão permanecer no veículo:</p>
@@ -661,7 +662,7 @@
         </div>
     </div>
 
-</div><!-- /main -->
+</div>
 
 <script>
 // ============================================================
@@ -965,7 +966,7 @@ async function carregarLogsAuditoria() {
         const resultado = await functions.httpsCallable('listarAuditoria')({ limite: 300 });
         const logs = Array.isArray(resultado.data?.logs) ? resultado.data.logs : [];
         if (!logs.length) { el.innerHTML = '<div class="access-denied">Nenhum log registrado.</div>'; return; }
-        el.innerHTML = `<div style="overflow:auto"><table><thead><tr><th>Data/hora</th><th>Usuário</th><th>Ação</th><th>Módulos / detalhes</th></tr></thead><tbody>${logs.map(log => `<tr><td>${new Date(log.at).toLocaleString('pt-BR')}</td><td>${log.email || log.uid || '-'}</td><td>${log.acao || '-'}</td><td>${(log.alteracoes || []).join(', ') || '-'}</td></tr>`).join('')}</tbody></table></div>`;
+        el.innerHTML = `<div style="overflow:auto"><table><thead><tr><th>Data/hora</th><th>Usuário</th><th>Ação</th><th>Módulos / detalhes</th></tr></thead><tbody>${logs.map(log => `<tr><td>${escapeHtml(new Date(log.at).toLocaleString('pt-BR'))}</td><td>${escapeHtml(log.email || log.uid || '-')}</td><td>${escapeHtml(log.acao || '-')}</td><td>${escapeHtml((log.alteracoes || []).join(', ') || '-')}</td></tr>`).join('')}</tbody></table></div>`;
     } catch (err) {
         console.error('Erro ao carregar auditoria:', err);
         el.innerHTML = `<div class="access-denied">Não foi possível carregar os logs: ${err.code || err.message || 'erro desconhecido'}</div>`;
@@ -1356,8 +1357,18 @@ function highlightText(text, searchTerm) {
     return highlightedText;
 }
 function showImage(src) {
-    let w = window.open('', '_blank');
-    w.document.write(`<html><body style="margin:0;background:#000;display:flex;align-items:center;justify-content:min-height:100vh"><img src="${src}" style="max-width:100%;max-height:100vh"></body></html>`);
+    const valor = String(src || '');
+    if (!/^(?:https?:\/\/|data:image\/|blob:)/i.test(valor)) return;
+    const w = window.open('', '_blank', 'noopener,noreferrer');
+    if (!w) return;
+    w.document.title = 'Visualização de imagem';
+    const body = w.document.body;
+    body.style.cssText = 'margin:0;background:#000;display:flex;align-items:center;justify-content:center;min-height:100vh';
+    const image = w.document.createElement('img');
+    image.src = valor;
+    image.alt = 'Imagem do registro';
+    image.style.cssText = 'max-width:100%;max-height:100vh';
+    body.appendChild(image);
 }
 
 // ============================================================
@@ -1400,8 +1411,8 @@ function renderDashboard() {
                 alertsDiv.innerHTML += `
                     <div class="card status-mini ${vencido ? 'vencido' : (falta <= 500 ? 'atencao' : '')}" onclick="abrirVeiculo(${v.id})">
                         <div>
-                            <strong>${v.motorista}</strong> <span style="color:var(--text-secondary)">(${v.placa})</span>
-                            <br><small>${r}: <strong>${vencido ? '⛔ VENCIDO' : '⚠️ Em breve'}</strong></small>
+                            <strong>${escapeHtml(v.motorista)}</strong> <span style="color:var(--text-secondary)">(${escapeHtml(v.placa)})</span>
+                            <br><small>${escapeHtml(r)}: <strong>${vencido ? '⛔ VENCIDO' : '⚠️ Em breve'}</strong></small>
                             <br><small>${vencido ? `Passou ${formatKM(Math.abs(falta))} km` : `Faltam ${formatKM(falta)} km`}</small>
                         </div>
                     </div>`;
@@ -1426,9 +1437,9 @@ function renderDashboard() {
                 customAlertDiv.innerHTML += `
                     <div class="card status-mini personalizado" onclick="abrirVeiculo(${v.id})">
                         <div>
-                            <strong>${v.motorista}</strong> <span style="color:var(--text-secondary)">(${v.placa})</span>
+                            <strong>${escapeHtml(v.motorista)}</strong> <span style="color:var(--text-secondary)">(${escapeHtml(v.placa)})</span>
                             <span class="badge badge-custom" style="margin-left:6px">Personalizado</span>
-                            <br><small style="color:var(--custom-alert);font-weight:600">📌 ${a.texto}</small>
+                            <br><small style="color:var(--custom-alert);font-weight:600">📌 ${escapeHtml(a.texto)}</small>
                             <br><small style="color:var(--text-secondary)">${detalhe}</small>
                         </div>
                         <i class="fas fa-arrow-right" style="color:var(--custom-alert);opacity:0.7;font-size:14px"></i>
@@ -1443,7 +1454,7 @@ function renderDashboard() {
     db.estoque.forEach(e => {
         if (e.qtd <= e.min && !e.ignorarAlertaBaixoEstoque) {
             lowStockDiv.innerHTML += `<div class="card status-mini vencido" style="display: flex; justify-content: space-between; align-items: center;">
-                        <span><strong>⚠️ ${e.nome}</strong><br><small>Estoque: ${e.qtd} | Mínimo: ${e.min}</small></span>
+                        <span><strong>⚠️ ${escapeHtml(e.nome)}</strong><br><small>Estoque: ${formatNumero(e.qtd)} | Mínimo: ${formatNumero(e.min)}</small></span>
                         <button class="icon-btn" onclick="toggleAlertaEstoque(${e.id}, true)" title="Ocultar alerta de estoque baixo">
                             <i class="fas fa-eye-slash"></i>
                         </button>
@@ -1670,7 +1681,7 @@ function renderizarVeiculo() {
         <div class="card" style="margin-bottom:15px">
             <div style="display:flex;justify-content:space-between;align-items:center">
                 <div>
-                    <h3 style="margin:0">${v.motorista} — ${v.placa} <span style="font-size:12px;color:var(--text-secondary)">${v.modelo}</span></h3>
+                    <h3 style="margin:0">${escapeHtml(v.motorista)} — ${escapeHtml(v.placa)} <span style="font-size:12px;color:var(--text-secondary)">${escapeHtml(v.modelo)}</span></h3>
                     <div style="margin-top:5px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
                         <span class="km-tag"><i class="fas fa-road"></i> ${formatKM(v.km)} km</span>
                         <span style="font-size:11px;color:var(--text-secondary)">📅 ${v.ultimaAtualizacao ? formatDate(v.ultimaAtualizacao) : 'Nunca'}</span>
@@ -1720,7 +1731,7 @@ function renderizarVeiculo() {
     document.getElementById('notas_lista').innerHTML = (v.notas || []).map((n, i) => `
         <div class="nota-item">
             <span class="nota-del" onclick="removerNota(${i})">×</span>
-            📝 ${n.texto}<br><small>${formatDate(n.data)}</small>
+            📝 ${escapeHtml(n.texto)}<br><small>${formatDate(n.data)}</small>
         </div>`).join('') || '<div style="text-align:center;padding:10px;color:var(--text-secondary)">Nenhuma nota</div>';
 
     document.getElementById('fotos_lista').innerHTML = (v.fotos || []).map((f, i) => `
@@ -1746,7 +1757,7 @@ function renderAlertasList() {
         <div class="alerta-item-edit" id="alerta-item-${i}">
             <div id="alerta-view-${i}" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
                 <div style="flex:1">
-                    <span style="font-weight:600;font-size:13px">📌 ${a.texto}</span>
+                    <span style="font-weight:600;font-size:13px">📌 ${escapeHtml(a.texto)}</span>
                     <div style="font-size:11px;color:var(--text-secondary);margin-top:2px">
                         ${a.km ? `<span style="margin-right:8px">📍 KM: ${formatKM(a.km)}</span>` : ''}
                         ${a.data ? `<span>📅 ${formatDate(a.data)}</span>` : ''}
@@ -1759,7 +1770,7 @@ function renderAlertasList() {
             </div>
             <div id="alerta-edit-${i}" style="display:none">
                 <div class="form-inline" style="margin-bottom:8px">
-                    <input class="fi-nome" id="ae-texto-${i}" value="${a.texto}" placeholder="Descrição">
+                    <input class="fi-nome" id="ae-texto-${i}" value="${escapeHtml(a.texto)}" placeholder="Descrição">
                     <input class="fi-km" id="ae-km-${i}" oninput="maskKM(this)" value="${a.km ? formatKM(a.km) : ''}" placeholder="KM (opcional)">
                     <input class="fi-data" type="date" id="ae-data-${i}" value="${a.data || ''}">
                 </div>
@@ -1821,7 +1832,7 @@ function renderAlarmesEditor(lista) {
                 <button class="btn-danger-small" onclick="removerAlarmeEditor(${i})"><i class="fas fa-trash"></i> Remover</button>
             </div>
             <div class="alarme-edit-grid">
-                <div><div class="alarme-edit-label">Nome do alarme</div><input id="ae-nome-${i}" value="${a.nome}" placeholder="Ex: Troca de óleo" style="margin-bottom:0"></div>
+                <div><div class="alarme-edit-label">Nome do alarme</div><input id="ae-nome-${i}" value="${escapeHtml(a.nome)}" placeholder="Ex: Troca de óleo" style="margin-bottom:0"></div>
                 <div><div class="alarme-edit-label">Intervalo (km)</div><input id="ae-intervalo-${i}" type="number" value="${a.intervalo}" placeholder="10000" style="margin-bottom:0"></div>
                 <div><div class="alarme-edit-label">KM da última troca</div><input id="ae-base-${i}" type="number" value="${a.base}" placeholder="0" style="margin-bottom:0"></div>
                 <div style="display:flex;flex-direction:column;justify-content:flex-end;gap:4px">
@@ -2004,8 +2015,8 @@ function updateTipoSelect() {
     if (forn === 'CHNET Estoque') {
         // Injeta o valor cadastrado no atributo data-valor de cada option
         tipoSelect.innerHTML = db.estoque.map(e => `
-            <option value="${e.nome}" data-valor="${e.val || 0}" ${e.qtd<=0?'disabled':''}>
-                ${e.nome} (Estoque: ${e.qtd})
+            <option value="${escapeHtml(e.nome)}" data-valor="${e.val || 0}" ${e.qtd<=0?'disabled':''}>
+                ${escapeHtml(e.nome)} (Estoque: ${formatNumero(e.qtd)})
             </option>`).join('') || '<option disabled>Sem itens no estoque</option>';
     } else {
         // Recupera as regras do veículo sem o caractere fantasma que travava o script
@@ -2458,7 +2469,7 @@ function ignorarAlerta(veiculoId, regra) {
 // ESTOQUE
 // ============================================================
 function renderEstoque() {
-    document.getElementById('select_peca').innerHTML = '<option value="">-- Selecione a peça --</option>' + db.estoque.map(e => `<option value="${e.id}">${e.nome} (Estoque: ${e.qtd})</option>`).join('');
+    document.getElementById('select_peca').innerHTML = '<option value="">-- Selecione a peça --</option>' + db.estoque.map(e => `<option value="${e.id}">${escapeHtml(e.nome)} (Estoque: ${formatNumero(e.qtd)})</option>`).join('');
     document.getElementById('tbl_estoque').querySelector('tbody').innerHTML = db.estoque.map(e => {
         let baixo = e.qtd <= e.min;
         let ignorado = e.ignorarAlertaBaixoEstoque;
@@ -2471,7 +2482,7 @@ function renderEstoque() {
             statusBadge = '<span class="badge badge-success">OK</span>';
         }
         return `<tr>
-            <td><strong>${e.nome}</strong></td>
+            <td><strong>${escapeHtml(e.nome)}</strong></td>
             <td style="color:${baixo && !ignorado ? 'var(--danger)' : 'inherit'};font-weight:${baixo && !ignorado ? 'bold' : 'normal'}">${e.qtd} ${baixo && !ignorado ? '⚠️' : ''}</td>
             <td>${e.min}</td><td>R$ ${formatMoney(e.val)}</td><td>R$ ${formatMoney(e.qtd * e.val)}</td>
             <td>${statusBadge}</td>
@@ -3326,7 +3337,7 @@ function showRelatorio(tipo) {
         let totalEst = db.estoque.reduce((s,e) => s+(parseNumero(e.qtd)*parseNumero(e.val)), 0); // Corrigido
         container.innerHTML = `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px"><h3 style="margin:0">Inventário do Estoque</h3><div class="stat-num" style="color:var(--success)">R$ ${formatMoney(totalEst)}</div></div>
             <div style="overflow-x:auto"><table><thead><tr><th>Peça</th><th>Qtd</th><th>Mínimo</th><th>Valor Unit.</th><th>Valor Total</th><th>Status</th></tr></thead>
-            <tbody>${db.estoque.map(e=>`<tr><td><strong>${e.nome}</strong></td><td>${e.qtd}</td><td>${e.min}</td><td>R$ ${formatMoney(e.val)}</td><td>R$ ${formatMoney(e.qtd*e.val)}</td><td>${e.qtd<=e.min?'<span class="badge badge-danger">⚠️ Baixo</span>':'<span class="badge badge-success">✅ OK</span>'}</td></tr>`).join('')}
+            <tbody>${db.estoque.map(e=>`<tr><td><strong>${escapeHtml(e.nome)}</strong></td><td>${formatNumero(e.qtd)}</td><td>${formatNumero(e.min)}</td><td>R$ ${formatMoney(e.val)}</td><td>R$ ${formatMoney(e.qtd*e.val)}</td><td>${e.qtd<=e.min?'<span class="badge badge-danger">⚠️ Baixo</span>':'<span class="badge badge-success">✅ OK</span>'}</td></tr>`).join('')}
             ${!db.estoque.length?'<tr><td colspan="6" style="text-align:center;padding:20px;color:var(--text-secondary)">Estoque vazio</td></tr>':''}</tbody>
         </table></div></div>`;
     }
@@ -3577,7 +3588,7 @@ function renderRelatorioAbastecimento(filtrarAbast, filterYear, filterMonth, fil
     const mesesGlobaisOrdenados = Object.entries(todosMeses).sort((a,b)=>a[0].localeCompare(b[0]));
 
     container.innerHTML = `
-        <!-- GLOBAL STATS -->
+
         <div class="fuel-stat-grid">
             <div class="fuel-stat-card" style="border-color:rgba(34,211,238,0.2)">
                 <div class="fuel-stat-num" style="color:var(--fuel)">${gTotalAbast}</div>
@@ -3605,9 +3616,9 @@ function renderRelatorioAbastecimento(filtrarAbast, filterYear, filterMonth, fil
             </div>
         </div>
 
-        <!-- CHARTS + RANKINGS ROW -->
+
         <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:15px;margin-bottom:15px">
-            <!-- Fleet evolution chart -->
+
             <div class="card" style="padding:16px">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
                     <h3 style="margin:0;font-size:14px">📈 Evolução Mensal da Frota</h3>
@@ -3616,7 +3627,7 @@ function renderRelatorioAbastecimento(filtrarAbast, filterYear, filterMonth, fil
                 <div style="position:relative;height:200px"><canvas id="fuel-chart-global"></canvas></div>
             </div>
 
-            <!-- Rankings -->
+
             <div style="display:flex;flex-direction:column;gap:15px">
                 <div class="card" style="padding:14px;flex:1">
                     <h3 style="margin:0 0 10px;font-size:13px">🏆 Ranking Eficiência (km/l)</h3>
@@ -3625,13 +3636,13 @@ function renderRelatorioAbastecimento(filtrarAbast, filterYear, filterMonth, fil
             </div>
         </div>
 
-        <!-- Gasto ranking -->
+
         <div class="card" style="margin-bottom:15px">
             <h3 style="margin:0 0 12px;font-size:14px">💸 Ranking de Gasto por Veículo</h3>
             ${rankingGastoHtml}
         </div>
 
-        <!-- Per-vehicle accordion cards -->
+
         <div style="margin-bottom:6px;font-size:12px;color:var(--text-secondary)">
             <i class="fas fa-info-circle"></i> Clique no veículo para expandir os detalhes e gráficos
         </div>
